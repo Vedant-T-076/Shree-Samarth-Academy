@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Online Test Series | SHREE SAMARTH ACADEMY Badlapur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; color:#0f172a; }
+    .test-header {
+      background: white;
+      padding: 18px 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo-sm { font-family: 'Poppins', sans-serif; font-weight:700; font-size:1.4rem; color:#2563eb; }
+    .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+    .category-select {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+      text-align: center;
+    }
+    .cat-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .cat-btn {
+      background: #eef2ff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-btn.active {
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 8px 18px rgba(37,99,235,0.3);
+    }
+    .timer-box {
+      font-weight: 700;
+      background: #1e293b;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+    }
+    .question-card {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.02);
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .option {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    .option.selected {
+      border-color: #2563eb;
+      background: #eef2ff;
+    }
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .result-panel {
+      background: white;
+      border-radius: 28px;
+      padding: 35px;
+      text-align: center;
+      margin-top: 25px;
+      display: none;
+    }
+    @media (max-width: 600px) {
+      .options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="test-header">
+    <div class="logo-sm">📘 SHREE SAMARTH ACADEMY</div>
+    <div class="timer-box" id="timerDisplay">⏳ 15:00</div>
+  </header>
+  <div class="container">
+    <div class="category-select">
+      <h2 style="font-family:'Poppins',sans-serif;">Select Test Category</h2>
+      <div class="cat-buttons">
+        <button class="cat-btn active" data-cat="board">📚 Class 10th Board</button>
+        <button class="cat-btn" data-cat="jee">⚛️ JEE Practice</button>
+        <button class="cat-btn" data-cat="neet">🧬 NEET Practice</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+    <div style="display: flex; gap:20px; justify-content: center; margin:30px 0;">
+      <button class="btn" id="submitTest">✅ Submit Test</button>
+      <button class="btn" id="restartTest" style="background:#64748b;">🔄 Restart</button>
+    </div>
+    <div class="result-panel" id="resultPanel">
+      <h2>Your Result</h2>
+      <p id="scoreText" style="font-size:2rem; font-weight:800;"></p>
+      <p id="feedbackText" style="font-size:1.3rem;"></p>
+    </div>
+  </div>
+
+  <script>
+    const questionBank = {
+      board: [
+        { q: "What is the chemical symbol of water?", options: ["H2O", "CO2", "O2", "NaCl"], correct: 0 },
+        { q: "Who wrote 'Discovery of India'?", options: ["Gandhi", "Nehru", "Tagore", "Ambedkar"], correct: 1 },
+        { q: "10+20 equals?", options: ["25","30","35","40"], correct: 1 },
+        { q: "Capital of Maharashtra?", options: ["Mumbai","Pune","Nagpur","Nashik"], correct: 0 },
+        { q: "Largest planet?", options: ["Earth","Mars","Jupiter","Venus"], correct: 2 },
+        { q: "NaOH is?", options: ["Acid","Base","Salt","Water"], correct: 1 },
+        { q: "5*6?", options: ["28","30","32","34"], correct: 1 },
+        { q: "Red planet?", options: ["Venus","Mars","Jupiter","Saturn"], correct: 1 },
+        { q: "Fastest animal?", options: ["Cheetah","Lion","Tiger","Elephant"], correct: 0 },
+        { q: "Square root of 144?", options: ["10","11","12","13"], correct: 2 },
+        { q: "pH of water?", options: ["5","7","9","14"], correct: 1 },
+        { q: "Indian national bird?", options: ["Peacock","Parrot","Eagle","Sparrow"], correct: 0 },
+        { q: "H2SO4 is?", options: ["Sulphuric acid","Nitric acid","HCl","Base"], correct: 0 },
+        { q: "15+25?", options: ["35","40","45","50"], correct: 1 },
+        { q: "Light year measures?", options: ["Time","Distance","Speed","Mass"], correct: 1 },
+        { q: "Author of Ramayana?", options: ["Valmiki","Vyas","Tulsidas","Kalidasa"], correct: 0 },
+        { q: "100/4?", options: ["20","25","30","35"], correct: 1 },
+        { q: "Metal liquid at room temp?", options: ["Iron","Mercury","Gold","Silver"], correct: 1 },
+        { q: "Largest continent?", options: ["Africa","Asia","Europe","Australia"], correct: 1 },
+        { q: "S.I unit of force?", options: ["Joule","Newton","Pascal","Watt"], correct: 1 },
+        { q: "2^5?", options: ["16","24","32","64"], correct: 2 },
+        { q: "Nearest star to Earth?", options: ["Sun","Moon","Mars","Venus"], correct: 0 },
+        { q: "Chemical formula salt?", options: ["NaCl","KCl","CaO","MgO"], correct: 0 },
+        { q: "7*8?", options: ["54","56","58","60"], correct: 1 },
+        { q: "Planet with rings?", options: ["Mars","Jupiter","Saturn","Uranus"], correct: 2 }
+      ],
+      jee: [
+        { q: "Derivative of x^2?", options: ["2x","x","x^2","1"], correct: 0 },
+        { q: "∫1 dx = ?", options: ["x+C","1","0","x^2"], correct: 0 },
+        { q: "sin90°?", options: ["0","1","-1","0.5"], correct: 1 },
+        { q: "Value of g?", options: ["9.8","10","8.9","12"], correct: 0 },
+        { q: "Ohm's law V=?", options: ["IR","I/R","R/I","I+R"], correct: 0 },
+        { q: "log10(100)?", options: ["1","2","3","10"], correct: 1 },
+        { q: "Mole concept: 1 mole =?", options: ["6.022x10^23","3.01x10^23","12","1"], correct: 0 },
+        { q: "Benzene formula?", options: ["C6H6","C6H12","CH4","C2H2"], correct: 0 },
+        { q: "Kinetic energy formula?", options: ["mv","1/2 mv^2","mgh","ma"], correct: 1 },
+        { q: "cos0°?", options: ["0","1","-1","0.5"], correct: 1 },
+        { q: "Atomic number of Carbon?", options: ["6","12","14","8"], correct: 0 },
+        { q: "Pi bond in ethene?", options: ["1","2","3","0"], correct: 0 },
+        { q: "d/dx sinx?", options: ["cosx","-cosx","sinx","-sinx"], correct: 0 },
+        { q: "E=mc^2 given by?", options: ["Newton","Einstein","Bohr","Rutherford"], correct: 1 },
+        { q: "pH + pOH =?", options: ["7","14","0","1"], correct: 1 },
+        { q: "vector dot product i.i?", options: ["0","1","-1","2"], correct: 1 },
+        { q: "Isotopes have same?", options: ["protons","neutrons","electrons","mass"], correct: 0 },
+        { q: "Limit x->0 sinx/x?", options: ["0","1","infinity","-1"], correct: 1 },
+        { q: "Unit of power?", options: ["Joule","Watt","Newton","Pascal"], correct: 1 },
+        { q: "CH4 name?", options: ["Methane","Ethane","Propane","Butane"], correct: 0 },
+        { q: "tan45°?", options: ["0","1","infinity","√3"], correct: 1 },
+        { q: "Acceleration unit?", options: ["m/s","m/s^2","m","s"], correct: 1 },
+        { q: "d/dx e^x?", options: ["e^x","x","1","0"], correct: 0 },
+        { q: "Mass of electron?", options: ["9.1x10^-31","1.6x10^-19","0","1"], correct: 0 },
+        { q: "Work done =?", options: ["F.d","F/d","F+d","F"], correct: 0 }
+      ],
+      neet: [
+        { q: "Powerhouse of cell?", options: ["Nucleus","Mitochondria","Ribosome","Golgi"], correct: 1 },
+        { q: "Normal BP?", options: ["120/80","140/90","100/60","80/120"], correct: 0 },
+        { q: "DNA full form?", options: ["Deoxyribonucleic acid","Ribonucleic","Amino","Protein"], correct: 0 },
+        { q: "Human chromosomes?", options: ["46","44","48","42"], correct: 0 },
+        { q: "Enzyme in saliva?", options: ["Pepsin","Amylase","Lipase","Trypsin"], correct: 1 },
+        { q: "Largest organ?", options: ["Heart","Skin","Liver","Brain"], correct: 1 },
+        { q: "Blood cells produced in?", options: ["Liver","Bone marrow","Kidney","Heart"], correct: 1 },
+        { q: "Vitamin C deficiency?", options: ["Scurvy","Rickets","Nightblind","Beriberi"], correct: 0 },
+        { q: "Photosynthesis occurs in?", options: ["Root","Leaf","Stem","Flower"], correct: 1 },
+        { q: "CO2 transport form?", options: ["Bicarbonate","Oxygen","Hb","Plasma"], correct: 0 },
+        { q: "Neuron part?", options: ["Axon","Nephron","Alveoli","Villi"], correct: 0 },
+        { q: "Digestion starts in?", options: ["Stomach","Mouth","Intestine","Liver"], correct: 1 },
+        { q: "Fermentation produces?", options: ["Alcohol","O2","CO2 only","Water"], correct: 0 },
+        { q: "Aerobic respiration needs?", options: ["O2","CO2","N2","H2"], correct: 0 },
+        { q: "Plant hormone?", options: ["Insulin","Auxin","Thyroxin","Estrogen"], correct: 1 },
+        { q: "Kidney functional unit?", options: ["Neuron","Nephron","Alveoli","Glomerulus"], correct: 1 },
+        { q: "Bile produced by?", options: ["Liver","Pancreas","Stomach","Intestine"], correct: 0 },
+        { q: "WBC function?", options: ["Immunity","Clotting","O2 transport","Digestion"], correct: 0 },
+        { q: "Tendon connects?", options: ["Bone-muscle","Bone-bone","Muscle-muscle","Organ"], correct: 0 },
+        { q: "Hormone insulin from?", options: ["Pancreas","Liver","Kidney","Thyroid"], correct: 0 },
+        { q: "Pulmonary artery carries?", options: ["Deoxygenated","Oxygenated","Mixed","Nutrients"], correct: 0 },
+        { q: "Cell wall present in?", options: ["Plants","Animals","Both","None"], correct: 0 },
+        { q: "Enzyme pepsin works in?", options: ["Stomach","Mouth","Small int.","Liver"], correct: 0 },
+        { q: "Haemoglobin contains?", options: ["Iron","Calcium","Potassium","Zinc"], correct: 0 },
+        { q: "Respiration control center?", options: ["Medulla","Cerebrum","Cerebellum","Spinal"], correct: 0 }
+      ]
+    };
+
+    let currentCategory = 'board';
+    let userAnswers = new Array(25).fill(null);
+    let timerInterval;
+    let timeLeft = 900; // 15 minutes
+
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const questionsDiv = document.getElementById('questionsContainer');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const resultPanel = document.getElementById('resultPanel');
+    const scoreText = document.getElementById('scoreText');
+    const feedbackText = document.getElementById('feedbackText');
+
+    function loadQuestions() {
+      const questions = questionBank[currentCategory];
+      questionsDiv.innerHTML = questions.map((q, idx) => {
+        return `<div class="question-card">
+          <h3 style="margin-bottom:12px;">${idx+1}. ${q.q}</h3>
+          <div class="options">
+            ${q.options.map((opt, optIdx) => `
+              <div class="option ${userAnswers[idx] === optIdx ? 'selected' : ''}" data-qidx="${idx}" data-oidx="${optIdx}">${opt}</div>
+            `).join('')}
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', function(e) {
+          const qidx = parseInt(this.dataset.qidx);
+          const oidx = parseInt(this.dataset.oidx);
+          userAnswers[qidx] = oidx;
+          // refresh selection visuals
+          const parentCard = this.closest('.question-card');
+          parentCard.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+          this.classList.add('selected');
+        });
+      });
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 900;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      timerDisplay.textContent = `⏳ ${mins}:${secs < 10 ? '0' + secs : secs}`;
+    }
+
+    function submitTest() {
+      clearInterval(timerInterval);
+      const questions = questionBank[currentCategory];
+      let score = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) score++;
+      });
+      const percent = Math.round((score / 25) * 100);
+      scoreText.textContent = `${score} / 25 (${percent}%)`;
+      let feedback = '';
+      if (percent >= 80) feedback = '🌟 Excellent! Keep it up.';
+      else if (percent >= 50) feedback = '👍 Good effort, practice more.';
+      else feedback = '📘 Need improvement, revise concepts.';
+      feedbackText.textContent = feedback;
+      resultPanel.style.display = 'block';
+      resultPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      userAnswers = new Array(25).fill(null);
+      resultPanel.style.display = 'none';
+      loadQuestions();
+      resetTimer();
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        catBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentCategory = this.dataset.cat;
+        restartTest();
+      });
+    });
+
+    document.getElementById('submitTest').addEventListener('click', submitTest);
+    document.getElementById('restartTest').addEventListener('click', restartTest);
+
+    // initial load
+    loadQuestions();
+    resetTimer();
+  </script>
+</body>
+</html>

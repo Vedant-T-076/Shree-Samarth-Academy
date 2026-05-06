@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="Best Science Coaching in Badlapur for JEE, NEET, MHT-CET. SHREE SAMARTH ACADEMY near Badlapur Railway Station offers expert guidance for XI-XII Science, Engineering Diploma & Degree. 90%+ results, 500+ students taught.">
+  <title>Best Science Coaching in Badlapur | JEE, NEET, MHT-CET | SHREE SAMARTH ACADEMY</title>
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fbff;
+      color: #1e293b;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #f0f7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .loader-circle {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #dbeafe;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      box-shadow: 0 10px 25px rgba(37,99,235,0.2);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* sticky navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      z-index: 100;
+      padding: 16px 0;
+      transition: 0.3s;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      background: #2563eb;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 8px 18px rgba(37,99,235,0.3);
+    }
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+    .logo-text span {
+      color: #2563eb;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white !important;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 2px solid #2563eb;
+      color: #2563eb;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      background: transparent;
+      transition: 0.3s;
+    }
+    .btn-outline:hover {
+      background: #2563eb;
+      color: white;
+    }
+    /* hero */
+    .hero {
+      padding: 60px 0 70px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+    .hero .highlight {
+      color: #2563eb;
+      background: linear-gradient(to right, #2563eb, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #475569;
+      margin-bottom: 32px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .trust-bar {
+      display: flex;
+      justify-content: space-around;
+      background: white;
+      border-radius: 28px;
+      padding: 28px 20px;
+      margin: 50px 0 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .trust-item {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+    .trust-item small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.03);
+      transition: 0.3s;
+      border: 1px solid #f1f5f9;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 45px rgba(37,99,235,0.08);
+    }
+    .icon-blue {
+      background: #eef2ff;
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #2563eb;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.02);
+    }
+    .maps-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+    }
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 12px 25px rgba(37,211,102,0.4);
+      z-index: 200;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .scroll-top {
+      position: fixed;
+      bottom: 100px;
+      right: 24px;
+      background: #2563eb;
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+      cursor: pointer;
+      z-index: 200;
+      opacity: 0;
+      transition: 0.3s;
+      border: none;
+    }
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+    footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 50px 0 30px;
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader"><div class="loader-circle"></div></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-icon">📘</div>
+        <div class="logo-text">SHREE SAMARTH <span>ACADEMY</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#results">Results</a>
+        <a href="#testseries">Test Series</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:08975003635" class="btn-primary">📞 Call Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Top Science Coaching in <span class="highlight">Badlapur</span> for JEE, NEET & MHT-CET</h1>
+          <p>🏆 90%+ results with expert faculty. Join 500+ successful students near Badlapur Railway Station.</p>
+          <div class="cta-group">
+            <a href="tel:08975003635" class="btn-primary">📞 Call Now</a>
+            <a href="https://wa.me/918975003635" target="_blank" class="btn-outline">💬 WhatsApp</a>
+            <a href="#contact" class="btn-outline">📅 Free Demo</a>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e0e7ff' rx='30'/%3E%3Ctext x='200' y='160' font-size='20' font-family='Poppins' fill='%232563eb' text-anchor='middle'%3EPremium Coaching%3C/text%3E%3C/svg%3E" alt="coaching illustration" style="max-width:100%; border-radius:32px;">
+        </div>
+      </div>
+      <div class="container trust-bar">
+        <div class="trust-item">500+ <small>Students Taught</small></div>
+        <div class="trust-item">90%+ <small>Results</small></div>
+        <div class="trust-item">5+ Years <small>Experience</small></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <h2 class="section-title">Why Badlapur Trusts Us</h2>
+        <p style="max-width:800px; margin:20px auto; text-align:center; font-size:1.1rem; color:#475569;">
+          Located just 5 minutes from <strong>Badlapur Railway Station</strong> (A302, Deodhar Market, Sarvodaynagar), SHREE SAMARTH ACADEMY has become the first choice for XI–XII Science, Engineering Diploma, and competitive exam preparation. Our focus on conceptual clarity and regular tests ensures every student achieves their dream rank.
+        </p>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="section" style="background:#ffffff;">
+      <div class="container">
+        <h2 class="section-title">Our Courses</h2>
+        <div class="card-grid">
+          <div class="card"><div class="icon-blue">📐</div><h3>Engineering Degree & Diploma</h3><p>Comprehensive guidance for semester subjects and career growth.</p></div>
+          <div class="card"><div class="icon-blue">🧪</div><h3>XI–XII Science</h3><p>PCM/PCB with focused board + competitive syllabus.</p></div>
+          <div class="card"><div class="icon-blue">🎯</div><h3>JEE | NEET | MHT-CET</h3><p>Strategic preparation with mock tests & performance tracking.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us + Features -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">The SHREE SAMARTH Advantage</h2>
+        <div class="card-grid">
+          <div class="card">👨‍🏫 Expert Faculty</div>
+          <div class="card">🧑‍🤝‍🧑 Small Batches</div>
+          <div class="card">📋 Personal Mentoring</div>
+          <div class="card">📝 Regular Tests & Analysis</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section" style="background:#f8fbff;">
+      <div class="container">
+        <h2 class="section-title">Our Achievers</h2>
+        <div class="card-grid">
+          <div class="card"><strong>Rohit M.</strong><br>JEE Advanced 98.2%ile</div>
+          <div class="card"><strong>Pooja S.</strong><br>NEET 655/720</div>
+          <div class="card"><strong>Aniket K.</strong><br>MHT-CET 99.1%ile</div>
+          <div class="card"><strong>Sneha D.</strong><br>12th Board 94.6%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test Series Highlight -->
+    <section id="testseries" class="section">
+      <div class="container" style="text-align:center;">
+        <h2 class="section-title">Online Test Series</h2>
+        <p style="font-size:1.2rem; margin-bottom:30px;">Practice with real exam-level MCQs anytime. JEE, NEET, Board pattern.</p>
+        <a href="testseries.html" class="btn-primary" style="font-size:1.2rem; padding:16px 40px;">🚀 Start Free Test Series</a>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">What Students Say</h2>
+        <div class="card-grid">
+          <div class="testimonial-card">“Best decision for JEE prep. Faculty near Badlapur station is superb.”<br><strong>– Aditya P.</strong></div>
+          <div class="testimonial-card">“Small batches helped me improve NEET score drastically.”<br><strong>– Shreya G.</strong></div>
+          <div class="testimonial-card">“Regular tests made me confident for MHT-CET.”<br><strong>– Kunal R.</strong></div>
+          <div class="testimonial-card">“My daughter's progress is amazing. Highly recommended.”<br><strong>– Parent of XI student</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strong CTA -->
+    <section style="background: linear-gradient(135deg,#2563eb,#1e40af); color:white; padding:60px 0; text-align:center;">
+      <div class="container">
+        <h2 style="font-size:2.2rem;">⚠️ Limited Seats Available – Enroll Now</h2>
+        <p style="margin:20px 0;">New batches starting soon. Book your free demo today.</p>
+        <a href="tel:08975003635" class="btn-primary" style="background:white; color:#2563eb; font-weight:700;">📞 Call 08975003635</a>
+      </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Visit Us in Badlapur</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;">
+          <div>
+            <p><strong>📍 A302, 3rd Floor, Deodhar Market, near Badlapur Railway Station, Sarvodaynagar, Manjarli, Badlapur, Maharashtra 421503</strong></p>
+            <p>📞 <a href="tel:08975003635">08975003635</a></p>
+            <form action="https://formspree.io/f/xykowdzb" method="POST" style="display:flex; flex-direction:column; gap:14px; margin-top:20px;">
+              <input type="text" name="name" placeholder="Your Name" required style="padding:14px; border-radius:12px; border:1px solid #ddd;">
+              <input type="tel" name="phone" placeholder="Phone Number" required style="padding:14px; border-radius:12px; border:1px solid #ddd;">
+              <textarea name="message" placeholder="Message" rows="3" style="padding:14px; border-radius:12px; border:1px solid #ddd;"></textarea>
+              <button type="submit" class="btn-primary" style="border:none;">Send Inquiry</button>
+            </form>
+          </div>
+          <div class="maps-frame">
+            <iframe src="https://maps.google.com/maps?q=A302%20Deodhar%20Market%20Badlapur&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+      <div><strong>SHREE SAMARTH ACADEMY</strong><br>Badlapur's trusted coaching</div>
+      <div>📧 info@shreesamarthacademy.in<br>📞 08975003635</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/918975003635" target="_blank" class="floating-wa" title="Chat on WhatsApp">💬</a>
+  <button class="scroll-top" id="scrollTopBtn">↑</button>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById('preloader').style.opacity = '0';
+      document.getElementById('preloader').style.visibility = 'hidden';
+    });
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollBtn.style.opacity = window.scrollY > 400 ? '1' : '0';
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  </script>
+</body>
+</html>
